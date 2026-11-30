@@ -9,7 +9,8 @@
     "migration:run": "typeorm migration:run -d src/data-source.js",
     "migration:revert": "typeorm migration:revert -d src/data-source.js",
     "migration:generate": "typeorm migration:generate -d src/data-source.js -o",
-    "seed": "node src/seed.js"
+    "seed": "node src/seed.js",
+    "test:api": "newman run ../postman/site-tracker.postman_collection.json"
   },
   "keywords": [],
   "author": "",
@@ -24,6 +25,7 @@
     "zod": "^4.6.7"
   },
   "devDependencies": {
+    "newman": "^6.2.3",
     "nodemon": "^3.1.14"
   },
   "engines": {

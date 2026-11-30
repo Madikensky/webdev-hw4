@@ -92,6 +92,24 @@ Seed sizes: 10 cities, 14 sites, 20 equipment, 15 inspections, 11 leases, 10 use
 
 Full endpoint list: [docs/API.md](docs/API.md).
 
+## Postman collection
+
+[postman/site-tracker.postman_collection.json](postman/site-tracker.postman_collection.json) has 77 requests and 135 assertions. Run it top to bottom; it can be run again and again. It:
+
+1. signs up a new user, logs in, and stores the JWT in the `token` variable (sent as a Bearer token by every request);
+2. tests the profile endpoints: `GET /auth/me`, username change, password change, and that the old token is revoked;
+3. checks that GET works without a token and every write without a token returns 401;
+4. does create/read/PUT/PATCH for cities, sites, leases, equipment and inspections, including the 400/404/409 error cases;
+5. tests the watchlist (many-to-many), then deletes everything it created.
+
+Import it in Postman and use the Runner, or run it from the command line with the stack up:
+
+```bash
+cd backend && npm install && npm run test:api
+```
+
+`baseUrl` defaults to `http://localhost:3000`. On macOS, if something else is listening on that port, override it with `npx newman run ../postman/site-tracker.postman_collection.json --env-var baseUrl=http://127.0.0.1:3000`.
+
 ## Frontend
 
 | Route | Access | What it does |
