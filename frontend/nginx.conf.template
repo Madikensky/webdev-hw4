@@ -1,0 +1,17 @@
+server {
+  listen 80;
+  root /usr/share/nginx/html;
+  index index.html;
+
+  # REST API goes to the backend container
+  location /api/ {
+    proxy_pass ${BACKEND_URL};
+    proxy_set_header Host $host;
+    proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+  }
+
+  # client-side routes (/profile, /sites/3, ...) all load the SPA
+  location / {
+    try_files $uri $uri/ /index.html;
+  }
+}
